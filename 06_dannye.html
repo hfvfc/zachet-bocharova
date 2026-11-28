@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глава 06 — Данные</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo">Поисково-спасательный отряд</a>
+        <p>Глава 06. Модель данных</p>
+    </div>
+</header>
+
+<main class="container chapter-page">
+
+    <section class="chapter-intro">
+        <p class="chapter-number">ГЛАВА 06</p>
+        <h1>Модель данных</h1>
+        <p>
+            В данной главе описывается структура данных информационной
+            системы поисково-спасательного отряда. Рассматриваются основные
+            сущности, их атрибуты, первичные и внешние ключи, связи между
+            сущностями, а также способы хранения персональных данных
+            и файлов.
+        </p>
+    </section>
+
+    <section class="content-section">
+        <h2>1. Основные сущности системы</h2>
+
+        <p>
+            Для хранения информации используется реляционная база данных.
+            В модели выделено восемь основных сущностей, которые обеспечивают
+            работу с поисковыми операциями, пользователями, группами,
+            участками и результатами поиска.
+        </p>
+
+        <div class="entity-grid">
+
+            <div class="entity-card">
+                <h3>1. SearchOperation</h3>
+                <p class="entity-purpose">Поисковая операция</p>
+                <ul>
+                    <li><strong>PK</strong> operation_id</li>
+                    <li>name — название операции</li>
+                    <li>date — дата проведения</li>
+                    <li>area_description — район поиска</li>
+                    <li>status — статус операции</li>
+                </ul>
+            </div>
+
+            <div class="entity-card">
+                <h3>2. UserAccount</h3>
+                <p class="entity-purpose">Учётная запись</p>
+                <ul>
+                    <li><strong>PK</strong> user_id</li>
+                    <li>login — логин</li>
+                    <li>password_hash — хэш пароля</li>
+                    <li>role — роль пользователя</li>
+                    <li>is_active — активность записи</li>
+                </ul>
+            </div>
+
+            <div class="entity-card">
+                <h3>3. Volunteer</h3>
+                <p class="entity-purpose">Доброволец</p>
+                <ul>
+                    <li><strong>PK</strong> volunteer_id</li>
+                    <li><strong>FK</strong> user_id</li>
+                    <li>full_name — ФИО</li>
+                    <li>phone — номер телефона</li>
+                    <li>group_id — группа участника</li>
+                </ul>
+            </div>
+
+            <div class="entity-card">
+                <h3>4. SearchGroup</h3>
+                <p class="entity-purpose">Поисковая группа</p>
+                <ul>
+                    <li><strong>PK</strong> group_id</li>
+                    <li><strong>FK</strong> operation_id</li>
+                    <li><strong>FK</strong> leader_volunteer_id</li>
+                    <li>name — название группы</li>
+                </ul>
+            </div>
+
+            <div class="entity-card">
+                <h3>5. SearchArea</h3>
+                <p class="entity-purpose">Участок поиска</p>
+                <ul>
+                    <li><strong>PK</strong> area_id</li>
+                    <li><strong>FK</strong> operation_id</li>
+                    <li>boundaries — границы участка</li>
+                    <li>status — общий статус участка</li>
+                </ul>
+            </div>
+
+            <div class="entity-card">
+                <h3>6. Assignment</h3>
+                <p class="entity-purpose">Назначение участка группе</p>
+                <ul>
+                    <li><strong>PK</strong> assignment_id</li>
+                    <li><strong>FK</strong> area_id</li>
+                    <li><strong>FK</strong> group_id</li>
+                    <li>assigned_at — дата назначения</li>
+                    <li>status — статус назначения</li>
+                </ul>
+            </div>
+
+            <div class="entity-card">
+                <h3>7. AreaResult</h3>
+                <p class="entity-purpose">Результат обследования</p>
+                <ul>
+                    <li><strong>PK</strong> result_id</li>
+                    <li><strong>FK</strong> assignment_id</li>
+                    <li><strong>FK</strong> user_id</li>
+                    <li>status — статус обследования</li>
+                    <li>comment — комментарий</li>
+                    <li>created_at — дата и время</li>
+                    <li>sync_status — статус синхронизации</li>
+                </ul>
+            </div>
+
+            <div class="entity-card">
+                <h3>8. Finding</h3>
+                <p class="entity-purpose">Находка или след</p>
+                <ul>
+                    <li><strong>PK</strong> finding_id</li>
+                    <li><strong>FK</strong> area_id</li>
+                    <li><strong>FK</strong> user_id</li>
+                    <li>type — тип находки</li>
+                    <li>description — описание</li>
+                    <li>location — место обнаружения</li>
+                    <li>photo_key — ссылка на фото</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <p class="small-note">
+            PK — первичный ключ, уникально определяющий запись.
+            FK — внешний ключ, связывающий запись с другой сущностью.
+        </p>
+    </section>
+
+    <section class="content-section">
+        <h2>2. ER-модель и связи между сущностями</h2>
+
+        <p>
+            Связи между сущностями показывают, как информация одной части
+            системы связана с информацией другой части.
+        </p>
+
+        <div class="er-diagram">
+<pre>
+SEARCH_OPERATION
+    PK operation_id
+        |
+        | 1 : N
+        |
+        +-------------------- SEARCH_GROUP
+        |                       PK group_id
+        |                       FK operation_id
+        |                       FK leader_volunteer_id
+        |
+        +-------------------- SEARCH_AREA
+        |                       PK area_id
+        |                       FK operation_id
+        |
+        |
+USER_ACCOUNT                 VOLUNTEER
+    PK user_id  1 : 0..1       PK volunteer_id
+        |---------------------- FK user_id
+                               FK group_id
+                                    |
+                                    | 1 : N
+                                    |
+                               SEARCH_GROUP
+
+SEARCH_GROUP 1 : N ASSIGNMENT N : 1 SEARCH_AREA
+                         |
+                         | 1 : N
+                         |
+                    AREA_RESULT
+                    PK result_id
+                    FK assignment_id
+                    FK user_id
+
+SEARCH_AREA 1 : N FINDING
+                    PK finding_id
+                    FK area_id
+                    FK user_id
+</pre>
+        </div>
+
+        <h3>Описание связей</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Связь</th>
+                        <th>Тип</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SearchOperation — SearchGroup</td>
+                        <td>1:N</td>
+                        <td>Одна поисковая операция может включать несколько групп.</td>
+                    </tr>
+                    <tr>
+                        <td>SearchOperation — SearchArea</td>
+                        <td>1:N</td>
+                        <td>Одна операция состоит из нескольких поисковых участков.</td>
+                    </tr>
+                    <tr>
+                        <td>UserAccount — Volunteer</td>
+                        <td>1:0..1</td>
+                        <td>Учётная запись добровольца связана с его профилем. У других пользователей профиль добровольца может отсутствовать.</td>
+                    </tr>
+                    <tr>
+                        <td>Volunteer — SearchGroup</td>
+                        <td>N:1</td>
+                        <td>В одной группе может состоять несколько добровольцев. В данной модели доброволец относится к одной группе в рамках операции.</td>
+                    </tr>
+                    <tr>
+                        <td>SearchGroup — Assignment</td>
+                        <td>1:N</td>
+                        <td>Одной группе можно назначить несколько участков.</td>
+                    </tr>
+                    <tr>
+                        <td>SearchArea — Assignment</td>
+                        <td>1:N</td>
+                        <td>Для участка могут существовать записи о назначении, например при повторном распределении.</td>
+                    </tr>
+                    <tr>
+                        <td>Assignment — AreaResult</td>
+                        <td>1:N</td>
+                        <td>Для одного назначения могут сохраняться результаты обследования.</td>
+                    </tr>
+                    <tr>
+                        <td>SearchArea — Finding</td>
+                        <td>1:N</td>
+                        <td>На одном участке может быть зарегистрировано несколько находок.</td>
+                    </tr>
+                    <tr>
+                        <td>UserAccount — AreaResult / Finding</td>
+                        <td>1:N</td>
+                        <td>Один пользователь может зафиксировать несколько результатов и находок.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-note">
+            <strong>Примечание:</strong>
+            таблица Assignment позволяет хранить историю назначения участка
+            разным группам. При этом активное назначение одного участка
+            должно быть только одно, если координатор не разрешил иное.
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2>3. Что хранится вне реляционной базы данных</h2>
+
+        <p>
+            Не все данные удобно хранить непосредственно в таблицах
+            реляционной базы. Некоторые типы информации размещаются
+            отдельно, а в базе сохраняются ссылки на них.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Данные</th>
+                        <th>Место хранения</th>
+                        <th>Причина</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Фотографии находок и следов</td>
+                        <td>Объектное файловое хранилище</td>
+                        <td>Фотографии занимают много места. В базе достаточно хранить ключ или ссылку на файл.</td>
+                    </tr>
+                    <tr>
+                        <td>Локальные копии заданий и результаты без связи</td>
+                        <td>Локальное хранилище мобильного устройства</td>
+                        <td>Позволяет продолжать работу без интернета и отправлять данные после восстановления соединения.</td>
+                    </tr>
+                    <tr>
+                        <td>Технические журналы приложения</td>
+                        <td>Система сбора и хранения логов</td>
+                        <td>Упрощает поиск ошибок и контроль работы системы без перегрузки основной базы.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            В реляционной базе данных для фотографии хранится поле
+            photo_key — идентификатор или путь к файлу в объектном хранилище.
+            Сам файл в таблицу не помещается.
+        </p>
+    </section>
+
+    <section class="content-section">
+        <h2>4. Хранение персональных данных</h2>
+
+        <p>
+            К персональным данным в системе относятся ФИО добровольцев,
+            номера телефонов и сведения, позволяющие связаться с участниками
+            поисковой операции.
+        </p>
+
+        <div class="privacy-card">
+            <h3>Где хранятся персональные данные?</h3>
+            <ul>
+                <li>
+                    ФИО и телефон добровольца хранятся в таблице
+                    <strong>Volunteer</strong> реляционной базы данных.
+                </li>
+                <li>
+                    Логины и хэши паролей хранятся отдельно в таблице
+                    <strong>UserAccount</strong>. Пароли в открытом виде
+                    не сохраняются.
+                </li>
+                <li>
+                    Доступ к персональным данным предоставляется только
+                    авторизованным пользователям в соответствии с их ролями.
+                </li>
+                <li>
+                    Передача данных между устройством и сервером выполняется
+                    по защищённому соединению HTTPS.
+                </li>
+            </ul>
+        </div>
+
+        <p>
+            Персональные данные не должны храниться в общедоступных файлах
+            или передаваться пользователям, которым они не нужны для
+            выполнения своих задач.
+        </p>
+    </section>
+
+    <section class="content-section">
+        <h2>5. Итог</h2>
+
+        <p>
+            Разработанная модель данных включает восемь основных сущностей
+            и описывает хранение информации о поисковых операциях,
+            пользователях, добровольцах, группах, участках, назначениях,
+            результатах обследования и находках.
+        </p>
+
+        <p>
+            Реляционная база данных используется для структурированной
+            информации и связей между объектами. Фотографии, локальные
+            данные для автономной работы и технические журналы хранятся
+            отдельно. Персональные данные добровольцев размещаются
+            в защищённой базе данных с ограничением доступа.
+        </p>
+    </section>
+
+    <nav class="chapter-navigation">
+        <a href="05_tz.html">← Глава 05</a>
+        <a href="index.html">На главную</a>
+        <a href="07_arhitektura.html">Глава 07 →</a>
+    </nav>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        Учебный проект «Поисково-спасательный отряд» · 2026
+    </div>
+</footer>
+
+</body>
+</html>
