@@ -141,3 +141,140 @@ h3 {
     background: #f3f5f4;
     border-radius: 5px;
 }
+/* Глава 04 — описание процесса */
+
+.chapter-page {
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+.chapter-intro {
+    margin-bottom: 35px;
+}
+
+.chapter-number {
+    color: #43856a;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.chapter-intro h1 {
+    margin-bottom: 15px;
+}
+
+.content-section {
+    margin: 35px 0;
+}
+
+.content-section h2 {
+    color: #285d48;
+    margin-bottom: 18px;
+}
+
+.content-section p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.process-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 25px auto;
+    max-width: 720px;
+}
+
+.flow-step {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 22px;
+    background: #f0f7f2;
+    border: 1px solid #c9dfd0;
+    border-left: 5px solid #43856a;
+    border-radius: 9px;
+}
+
+.flow-step strong {
+    display: block;
+    color: #285d48;
+    margin-bottom: 7px;
+}
+
+.flow-step span {
+    display: block;
+    line-height: 1.5;
+    color: #4d5b52;
+}
+
+.flow-arrow {
+    color: #43856a;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 5px 0;
+}
+
+.info-note {
+    background: #f4f8f5;
+    border-left: 4px solid #43856a;
+    padding: 18px 20px;
+    margin: 25px 0;
+    border-radius: 6px;
+    line-height: 1.6;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+    border: 1px solid #d8e3dc;
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.table-wrapper th {
+    background: #eaf3ed;
+    color: #285d48;
+}
+
+.chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #d8e3dc;
+}
+
+.chapter-navigation a {
+    color: #347354;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.chapter-navigation a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .flow-step {
+        padding: 15px;
+    }
+
+    .chapter-navigation {
+        flex-direction: column;
+    }
+}
