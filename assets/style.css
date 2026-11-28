@@ -111,3 +111,33 @@ h3 {
         padding: 7px;
     }
 }
+
+.tree {
+    overflow-x: auto;
+    padding: 15px 5px;
+}
+
+.tree ul {
+    list-style-type: none;
+    padding-left: 25px;
+}
+
+.tree > ul {
+    padding-left: 0;
+}
+
+.tree li {
+    position: relative;
+    margin: 10px 0;
+    padding: 8px 12px;
+    border-left: 2px solid #b5cbbd;
+}
+
+.tree strong {
+    color: #254b3b;
+}
+
+.tree ul ul li {
+    background: #f3f5f4;
+    border-radius: 5px;
+}
