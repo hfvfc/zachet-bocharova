@@ -514,3 +514,125 @@ h3 {
         padding: 14px;
     }
 }
+
+.architecture-diagram {
+    max-width: 760px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.architecture-clients,
+.architecture-services,
+.architecture-storage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.architecture-component {
+    background: #f0f7f2;
+    border: 1px solid #c9dfd0;
+    border-radius: 9px;
+    padding: 17px;
+    text-align: center;
+}
+
+.architecture-component strong,
+.architecture-server strong,
+.architecture-monitoring strong {
+    display: block;
+    color: #285d48;
+    margin-bottom: 8px;
+}
+
+.architecture-component span,
+.architecture-server span,
+.architecture-monitoring span {
+    display: block;
+    color: #4d5b52;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.architecture-component small {
+    display: block;
+    color: #68766d;
+    margin-top: 9px;
+    line-height: 1.4;
+}
+
+.architecture-server {
+    background: #43856a;
+    border-radius: 9px;
+    padding: 20px;
+    text-align: center;
+}
+
+.architecture-server strong,
+.architecture-server span {
+    color: #ffffff;
+}
+
+.architecture-arrow {
+    text-align: center;
+    color: #43856a;
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.architecture-monitoring {
+    background: #eaf3ed;
+    border: 1px dashed #43856a;
+    border-radius: 9px;
+    padding: 18px;
+    text-align: center;
+}
+
+.diagram-caption {
+    text-align: center;
+    color: #68766d;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.architecture-list {
+    padding-left: 25px;
+    line-height: 1.7;
+}
+
+.architecture-list li {
+    margin-bottom: 13px;
+}
+
+.architecture-decision {
+    background: #f4f8f5;
+    border-left: 4px solid #43856a;
+    border-radius: 7px;
+    padding: 16px 20px;
+    margin: 15px 0;
+}
+
+.architecture-decision h3 {
+    color: #285d48;
+    margin: 0 0 8px;
+}
+
+.architecture-decision p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .architecture-clients,
+    .architecture-services,
+    .architecture-storage {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-component {
+        padding: 14px;
+    }
+}
