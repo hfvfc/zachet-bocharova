@@ -278,3 +278,153 @@ h3 {
         flex-direction: column;
     }
 }
+
+/* Глава 05 — техническое задание */
+
+.tz-card {
+    background: #f0f7f2;
+    border: 1px solid #c9dfd0;
+    border-radius: 9px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.tz-card p {
+    margin: 7px 0;
+}
+
+.content-section h3 {
+    color: #347354;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.rule-item {
+    background: #f4f8f5;
+    border: 1px solid #d8e3dc;
+    border-left: 4px solid #43856a;
+    border-radius: 7px;
+    padding: 16px 20px;
+}
+
+.rule-item strong {
+    color: #285d48;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.rule-item p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.wireframe {
+    max-width: 520px;
+    margin: 25px auto;
+    border: 2px solid #8da99a;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.wireframe-header {
+    background: #eaf3ed;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: bold;
+    color: #285d48;
+}
+
+.wireframe-status {
+    font-size: 12px;
+    font-weight: normal;
+    background: #fff3d8;
+    color: #805d1c;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.wireframe-body {
+    padding: 20px;
+}
+
+.wireframe-field {
+    margin-bottom: 20px;
+}
+
+.wireframe-field label {
+    display: block;
+    font-weight: bold;
+    color: #354c3e;
+    margin-bottom: 8px;
+}
+
+.wireframe-input,
+.wireframe-textarea {
+    border: 1px solid #cbd8cf;
+    border-radius: 6px;
+    padding: 11px 12px;
+    color: #4d5b52;
+    background: #ffffff;
+    line-height: 1.5;
+}
+
+.wireframe-option {
+    padding: 8px 10px;
+    color: #4d5b52;
+}
+
+.wireframe-option.selected {
+    color: #285d48;
+    font-weight: bold;
+    background: #f0f7f2;
+    border-radius: 5px;
+}
+
+.wireframe-textarea {
+    min-height: 65px;
+}
+
+.wireframe-button {
+    background: #43856a;
+    color: #ffffff;
+    text-align: center;
+    padding: 13px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.wireframe-caption {
+    text-align: center;
+    color: #68766d;
+    font-size: 14px;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .tz-card {
+        padding: 15px;
+    }
+
+    .wireframe-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wireframe-body {
+        padding: 15px;
+    }
+}
