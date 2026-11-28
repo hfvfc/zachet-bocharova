@@ -72,3 +72,42 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #d5ded8;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #254b3b;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f3f5f4;
+}
+
+h3 {
+    color: #254b3b;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
